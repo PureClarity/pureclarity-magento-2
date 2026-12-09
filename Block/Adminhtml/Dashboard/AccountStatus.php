@@ -80,6 +80,17 @@ class AccountStatus extends Template
     }
 
     /**
+     * Whether the free trial has an end date to show. PureClarity sends no FreeTrialEndDate for a trial without one.
+     *
+     * @param mixed[] $status
+     * @return bool
+     */
+    public function hasEndDate($status)
+    {
+        return !empty($status['FreeTrialEndDate']);
+    }
+
+    /**
      * Gets the end date for the free trial.
      *
      * @param int $daysLeft

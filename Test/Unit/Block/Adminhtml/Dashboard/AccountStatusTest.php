@@ -114,6 +114,24 @@ class AccountStatusTest extends TestCase
     }
 
     /**
+     * Tests that hasEndDate is true when PureClarity sends the trial's end date
+     */
+    public function testHasEndDate()
+    {
+        self::assertTrue($this->object->hasEndDate(['FreeTrialEndDate' => '2026-12-24T00:00:00.000Z']));
+    }
+
+    /**
+     * Tests that hasEndDate is false when the trial has no end date, or PureClarity sends none
+     */
+    public function testHasEndDateNone()
+    {
+        self::assertFalse($this->object->hasEndDate(['FreeTrialEndDate' => null]));
+        self::assertFalse($this->object->hasEndDate(['FreeTrialEndDate' => '']));
+        self::assertFalse($this->object->hasEndDate([]));
+    }
+
+    /**
      * Tests that getEndDate returns a value from Magento's date formatter when called
      */
     public function testGetEndDate()

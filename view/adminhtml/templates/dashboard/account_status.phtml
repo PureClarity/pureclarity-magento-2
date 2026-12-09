@@ -42,10 +42,12 @@ if (isset($status['IsSignedUp']) && 0 === $status['IsSignedUp']): ?>
                     )) ?>
                 <?php endif; ?>
             </p>
-            <p>
-                <?= $block->escapeHtml(__('Ends')) ?>:&nbsp;
-                <?= $block->escapeHtml($block->getEndDate($status['DaysLeft'])) ?>
-            </p>
+            <?php if ($block->hasEndDate($status)): ?>
+                <p>
+                    <?= $block->escapeHtml(__('Ends')) ?>:&nbsp;
+                    <?= $block->escapeHtml($block->getEndDate($status['DaysLeft'])) ?>
+                </p>
+            <?php endif; ?>
             <p class="pureclarity-info-button">
                 <a class="pc-button" href="http://admin.pureclarity.com/my-account/billing"
                    target="_blank">
